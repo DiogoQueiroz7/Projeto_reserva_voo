@@ -63,14 +63,9 @@ class FlightOperator:
         return self._flights.get(code)
 
     def _initialize(self):
-        print("Entrando no Sistema do IFMS Airlines Group ")
-        time.sleep(2)
-
         self.add_airplane_to_fleet(Airplane(model="777", fabricator="Boeing", register="PR-BJB", capacity=250))
         self.add_airplane_to_fleet(Airplane(model="A380", fabricator="Airbus", register="AB-STJ", capacity=250))
         self.add_airplane_to_fleet(Airplane(model="747", fabricator="Boeing", register="DQ-DQS", capacity=250))
-        print(f"IFMS Airlines Group possui {len(self._fleet)} aeronaves.")
-        time.sleep(2)
         
         crew_team_A = [
             Crewman("Carlos Souza", "111.111.111-11", date(1985, 5, 20), "carlos.s@airline.com", "Piloto"),
@@ -122,6 +117,3 @@ class FlightOperator:
                     email=self.faker.email()
                 )
                 flight.create_reservation(customer, number_seat)
-
-        print(f"Loading... ")
-        time.sleep(2)

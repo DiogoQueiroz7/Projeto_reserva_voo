@@ -69,25 +69,28 @@ class Flight:
         self._reservation[seat] = new_reservation
         return new_reservation
 
-    def show_passengers(self, quantity: int = 250):
-        """Exibe passageiros de maneira aleatório do voo."""
-        print(f"\n--- Passageiros do Voo {self.code} ---")    
+    def get_passengers(self, quantity: int = 250):
+        """Retorna uma lista de passageiros do voo."""
         if not self._reservation:
-            print("Este voo ainda não tem passageiros.")
-            return
+            return []
+
         all_reservations = list(self._reservation.values())
         random.shuffle(all_reservations)
         show = all_reservations[:quantity]
+
+        passengers_info = []
         for reservation in show:
-            print(f"  Assento {reservation.seat}: {reservation.customer.name} (Reserva: {reservation.locator})")
-    
-    def show_crew(self):
+            passengers_info.append(f"  Assento {reservation.seat}: {reservation.customer.name} (Reserva: {reservation.locator})")
+        return passengers_info
+
+    def get_crew(self):
         '''
-        função para msotrar a tripulação de voo 
+        função para retornar a tripulação de voo
         '''
-        print(f"\n--- Tripulação do Voo {self.code} ---")
         if not self._crewman:
-            print("Nenhuma tripulação para este voo.")
-            return
+            return []
+
+        crew_info = []
         for member in self._crewman:
-            print(f"  > {member.introduce()}")
+            crew_info.append(f"  > {member.introduce()}")
+        return crew_info
