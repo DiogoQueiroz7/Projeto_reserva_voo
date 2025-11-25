@@ -5,11 +5,11 @@ from entity.airplane import Airplane
 from entity.flight import Flight
 from entity.customer import Customer
 from entity.crewman import Crewman
+from entity.exceptions import FlightNotFoundError, InvalidNameError
 import time
+
 class FlightOperator:
-    '''
-    classe principal do sistema, gerencia todo o programa... popula, cria e inicia
-    '''
+    '''classe principal do sistema'''
     def __init__(self, name: str):
         self.name = name
         self._fleet = []
@@ -19,58 +19,54 @@ class FlightOperator:
 
     @property
     def name(self):
-        '''retorna o nome da companhia'''
         return self._name
     
     @property
     def fleet(self):
-        '''retorna a frota'''
         return self._fleet
     
     @property
     def flights(self):
-        '''retorna os voos o dicionario de voos'''
         return self._flights
         
     @name.setter
     def name(self, new_name: str): 
-        '''
-        valida o nome da comapahia do programa, se tiver menos de 2 letras, levanta erro
-        '''
+        '''valida o nome da companhia'''
         if isinstance(new_name, str) and len(new_name) > 2:
             self._name = new_name
         else: 
-            raise ValueError("ERRO: Nome da Companhia Inválido. Deve ter mais de 2 caracteres.")
+            raise InvalidNameError(new_name)
 
     def add_airplane_to_fleet(self, airplane: Airplane):
-        '''adicona um avião a frota'''
         if isinstance(airplane, Airplane):
             self._fleet.append(airplane)
         else: 
             raise TypeError('ERRO: Apenas Aviões podem ser adicionados à frota.')
     
     def schedule_flight(self, flight: Flight):
-        '''verifica se um voo é valido para introduzir ele na biblioteca de voos'''
         if isinstance(flight, Flight):
             self._flights[flight.code] = flight
         else:
             raise TypeError('ERRO: Apenas voos podem ser agendados.')
 
     def find_flight(self, code: str) -> Optional[Flight]:
-        '''
-        busca um voo agendado pelo seu código 
-        '''
         return self._flights.get(code)
+
+    def get_flight_by_code(self, code: str) -> Flight:
+        '''Busca o voo e LANÇA ERRO se não achar.'''
+        flight = self._flights.get(code)
+        if not flight:
+            raise FlightNotFoundError(code)
+        return flight
 
     def _initialize(self):
         print("Entrando no Sistema do IFMS Airlines Group ")
-        time.sleep(2)
+        time.sleep(1) 
 
         self.add_airplane_to_fleet(Airplane(model="777", fabricator="Boeing", register="PR-BJB", capacity=250))
         self.add_airplane_to_fleet(Airplane(model="A380", fabricator="Airbus", register="AB-STJ", capacity=250))
         self.add_airplane_to_fleet(Airplane(model="747", fabricator="Boeing", register="DQ-DQS", capacity=250))
         print(f"IFMS Airlines Group possui {len(self._fleet)} aeronaves.")
-        time.sleep(2)
         
         crew_team_A = [
             Crewman("Carlos Souza", "111.111.111-11", date(1985, 5, 20), "carlos.s@airline.com", "Piloto"),
@@ -124,4 +120,4 @@ class FlightOperator:
                 flight.create_reservation(customer, number_seat)
 
         print(f"Loading... ")
-        time.sleep(2)
+        time.sleep(1)

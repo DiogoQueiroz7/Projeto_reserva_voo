@@ -4,6 +4,8 @@ from .airplane import Airplane
 from .crewman import Crewman
 from .customer import Customer
 from .reservation import Reservation
+from .exceptions import InvalidSeatError, InvalidOcupiedError, InvalidFlightCodeError
+import re
 import random 
 
 class Flight:
@@ -19,6 +21,14 @@ class Flight:
         self._departure_time = departure_time
         self._reservation = {}
         self._crewman = []
+
+    def _validate_code(self, code: str):
+        """
+        Verifica se o código segue o padrão: 2 Letras, hífen, 4 Números (Ex: LA-3100).
+        """
+        if not re.match(r'^[A-Z]{2}-\d{4}$', code):
+            raise InvalidFlightCodeError(code)
+        return code
 
     @property
     def code(self): 
@@ -62,9 +72,9 @@ class Flight:
         cria a reserva
         '''
         if not 1 <= seat <= self._airplane.capacity:
-            raise ValueError('O assento não existe')
+            raise InvalidSeatError(seat, self._airplane.capacity)
         if seat in self._reservation:
-            raise ValueError('O assento já está ocupado')
+            raise InvalidOcupiedError(seat)
         new_reservation = Reservation(customer, seat)
         self._reservation[seat] = new_reservation
         return new_reservation

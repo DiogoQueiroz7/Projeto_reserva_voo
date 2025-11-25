@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from datetime import date
-
+from .exceptions import InvalidEmailError, InvalidNameError
 class Person(ABC):
     '''
     Classe abstrada, que define os padrões/contrato para todos os usuários do sistema
@@ -17,6 +17,12 @@ class Person(ABC):
         usado para retornar o nome dos usuários'
         '''
         return self._name 
+    
+    @name.setter
+    def name(self, value):
+        if not isinstance(value, str) or len(value.strip()) < 3:
+            raise InvalidNameError(value)
+        self._name = value
 
     @property
     def cpf(self):
@@ -56,5 +62,5 @@ class Person(ABC):
         if isinstance(new_email, str) and "@" in new_email and "." in new_email:
             self._email = new_email
         else:
-            raise ValueError(f"ERRO: Email inválido: '{new_email}'.")
+            raise InvalidEmailError(new_email)
     

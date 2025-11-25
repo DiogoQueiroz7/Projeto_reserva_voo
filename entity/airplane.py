@@ -1,3 +1,4 @@
+from .exceptions import InvalidRegisterError
 class Airplane:
     '''
     classe que representa o avião
@@ -8,7 +9,13 @@ class Airplane:
         self._register = register
         self._capacity = capacity
         self._status_operator = 'Operacional'
-        
+    
+    def _validate_register(self, register: str):
+        """Valida se o registro tem um tamanho aceitável e contem hífen."""
+        if len(register) < 5 or '-' not in register:
+            raise InvalidRegisterError(register)
+        return register.upper()
+    
     @property
     def capacity(self):
         '''
